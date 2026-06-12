@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuclear Chemistry Calculators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .calculator-container {
+            transition: all 0.5s ease-in-out;
+        }
+        .calc-button {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            background-color: #f59e0b;
+        }
+        .calc-button:active {
+            transform: scale(0.98);
+        }
+        .tab-button {
+            position: relative;
+            transition: all 0.3s ease;
+            color: #94a3b8;
+        }
+        .tab-button.active {
+            color: #f59e0b;
+            transform: scale(1.05);
+        }
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background-color: #f59e0b;
+            border-radius: 1px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80%;
+            }
+        }
+        .form-content {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+            display: none;
+        }
+        .form-content.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+       
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-3xl mx-auto p-8 bg-slate-800 rounded-3xl shadow-2xl calculator-container">
+        <h1 class="text-4xl font-bold text-center mb-6 text-amber-500">Nuclear Chemistry Calculators</h1>
+
+        <div class="flex flex-wrap justify-center mb-8 border-b border-slate-700">
+            <button class="tab-button active flex-1 text-center py-4 text-sm sm:text-base font-semibold" data-tab="half-life">Half-Life</button>
+            <button class="tab-button flex-1 text-center py-4 text-sm sm:text-base font-semibold" data-tab="radioactive-decay">Radioactive Decay</button>
+        </div>
+
+        <div id="half-life-form" class="form-content active">
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="half-life-initial" class="text-lg w-full sm:w-1/3">Initial Amount ($N_0$):</label>
+                    <input type="number" id="half-life-initial" placeholder="Enter N₀" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="half-life-remaining" class="text-lg w-full sm:w-1/3">Remaining Amount ($N_t$):</label>
+                    <input type="number" id="half-life-remaining" placeholder="Enter Nₜ" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="half-life-time" class="text-lg w-full sm:w-1/3">Time Elapsed ($t$):</label>
+                    <input type="number" id="half-life-time" placeholder="Enter t" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="half-life-value" class="text-lg w-full sm:w-1/3">Half-Life ($t_{1/2}$):</label>
+                    <input type="number" id="half-life-value" placeholder="Enter t₁/₂" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <button id="half-life-calculate" class="calc-button w-full py-4 bg-amber-600 text-white font-bold text-lg rounded-xl shadow-lg mt-6">Calculate</button>
+            </div>
+        </div>
+
+        <div id="radioactive-decay-form" class="form-content">
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="decay-initial" class="text-lg w-full sm:w-1/3">Initial Amount ($N_0$):</label>
+                    <input type="number" id="decay-initial" placeholder="Enter N₀" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="decay-half-life" class="text-lg w-full sm:w-1/3">Half-Life ($t_{1/2}$):</label>
+                    <input type="number" id="decay-half-life" placeholder="Enter t₁/₂" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+                    <label for="decay-time" class="text-lg w-full sm:w-1/3">Time Elapsed ($t$):</label>
+                    <input type="number" id="decay-time" placeholder="Enter t" class="bg-slate-700 p-3 rounded-lg w-full sm:w-2/3 focus:outline-none focus:ring-2 focus:ring-amber-500 mt-2 sm:mt-0">
+                </div>
+                <button id="radioactive-decay-calculate" class="calc-button w-full py-4 bg-amber-600 text-white font-bold text-lg rounded-xl shadow-lg mt-6">Calculate Remaining Amount</button>
+            </div>
+        </div>
+
+        <div id="result-display" class="mt-8 text-center text-xl font-bold p-6 bg-slate-900 rounded-xl shadow-inner min-h-[80px]">
+            Result:
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-button');
+        const contents = document.querySelectorAll('.form-content');
+        const resultDisplay = document.getElementById('result-display');
+        
+        const updateTab = (tabId) => {
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabId}-form`).classList.add('active');
+            resultDisplay.textContent = 'Result:';
+        };
+
+        const calculateHalfLife = () => {
+            let initialAmount = parseFloat(document.getElementById('half-life-initial').value);
+            let remainingAmount = parseFloat(document.getElementById('half-life-remaining').value);
+            let timeElapsed = parseFloat(document.getElementById('half-life-time').value);
+            let halfLife = parseFloat(document.getElementById('half-life-value').value);
+
+            let result = null;
+
+            if (isNaN(initialAmount) && !isNaN(remainingAmount) && !isNaN(timeElapsed) && !isNaN(halfLife)) {
+                result = remainingAmount / (Math.pow(0.5, timeElapsed / halfLife));
+                resultDisplay.textContent = `Result: Initial Amount (N₀) = ${result.toFixed(4)}`;
+            } else if (isNaN(remainingAmount) && !isNaN(initialAmount) && !isNaN(timeElapsed) && !isNaN(halfLife)) {
+                result = initialAmount * (Math.pow(0.5, timeElapsed / halfLife));
+                resultDisplay.textContent = `Result: Remaining Amount (Nₜ) = ${result.toFixed(4)}`;
+            } else if (isNaN(timeElapsed) && !isNaN(initialAmount) && !isNaN(remainingAmount) && !isNaN(halfLife)) {
+                if (initialAmount <= remainingAmount) {
+                    resultDisplay.textContent = 'Result: Initial amount must be greater than remaining amount.';
+                    return;
+                }
+                result = halfLife * (Math.log(remainingAmount / initialAmount) / Math.log(0.5));
+                resultDisplay.textContent = `Result: Time Elapsed (t) = ${result.toFixed(4)}`;
+            } else if (isNaN(halfLife) && !isNaN(initialAmount) && !isNaN(remainingAmount) && !isNaN(timeElapsed)) {
+                if (initialAmount <= remainingAmount) {
+                    resultDisplay.textContent = 'Result: Initial amount must be greater than remaining amount.';
+                    return;
+                }
+                result = timeElapsed / (Math.log(remainingAmount / initialAmount) / Math.log(0.5));
+                resultDisplay.textContent = `Result: Half-Life (t₁/₂) = ${result.toFixed(4)}`;
+            } else {
+                resultDisplay.textContent = 'Result: Please enter three values to calculate the fourth.';
+            }
+        };
+
+        const calculateRadioactiveDecay = () => {
+            const initialAmount = parseFloat(document.getElementById('decay-initial').value);
+            const halfLife = parseFloat(document.getElementById('decay-half-life').value);
+            const timeElapsed = parseFloat(document.getElementById('decay-time').value);
+
+            if (isNaN(initialAmount) || isNaN(halfLife) || isNaN(timeElapsed) || halfLife <= 0) {
+                resultDisplay.textContent = 'Result: Please enter valid values.';
+                return;
+            }
+
+            const remainingAmount = initialAmount * Math.pow(0.5, timeElapsed / halfLife);
+            resultDisplay.textContent = `Result: Remaining Amount (Nₜ) = ${remainingAmount.toFixed(4)}`;
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                updateTab(tabId);
+            });
+        });
+
+        document.getElementById('half-life-calculate').addEventListener('click', calculateHalfLife);
+        document.getElementById('radioactive-decay-calculate').addEventListener('click', calculateRadioactiveDecay);
+        
+        updateTab('half-life');
+    </script>
+</body>
+</html>
